@@ -5,62 +5,62 @@ import { WEDDING_DATA } from "@/constants";
 
 export default function Hero() {
   return (
-    <section className="relative h-screen w-full flex flex-col items-center justify-end pb-12 sm:justify-center sm:pb-0 overflow-hidden bg-dark-bg text-white">
+    <section className="relative h-screen w-full flex flex-col items-center justify-end pb-20 sm:justify-center sm:pb-0 overflow-hidden bg-dark-bg text-white">
       
-      {/* 1. Blurred Background */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      {/* -------------------------------------------------- */}
+      {/* MOBILE PHOTO (Only visible on mobile screens)      */}
+      {/* -------------------------------------------------- */}
+      <div className="absolute inset-0 z-0 block sm:hidden">
         <Image 
-          src="/assets/couple.jpg" 
-          alt="Background Blur"
+          src="/assets/couple-portrait.jpg"  // నిలువుగా ఉన్న ఫోటో
+          alt="Suresh and Reena Mobile"
           fill
-          className="object-cover blur-3xl opacity-30 scale-110"
+          className="object-cover object-center opacity-80"
           priority
         />
+        {/* Mobile Gradient Overlay for Text Readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent opacity-90" />
       </div>
 
-      {/* NEW: Top Decorative Element (గ్యాప్ ఫిల్ చేయడానికి) */}
-      <motion.div 
-        initial={{ y: -50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1.5, delay: 0.5 }}
-        className="absolute top-0 left-0 w-full z-20 flex justify-center pt-8 sm:hidden"
-      >
-        {/* ఇక్కడ ఒక చిన్న మంత్రం లేదా వెడ్డింగ్ రింగ్స్ ఐకాన్ పెట్టుకోవచ్చు */}
-        <span className="text-[10px] tracking-[0.5em] text-wedding-gold/70 uppercase">
-          Two Souls • One Journey
-        </span>
-      </motion.div>
-
-      {/* 2. Main Image (ఎలా ఉందో అలాగే ఉంచు) */}
-      <div className="absolute inset-0 z-0 sm:pb-0 pb-[25%] mt-10 sm:mt-0"> 
-        {/* mt-10 (మార్జిన్ టాప్) వాడి మొబైల్‌లో ఫోటో కొంచెం కిందకు దించా, పైన గ్యాప్ ని బ్యాలెన్స్ చేయడానికి */}
+      {/* -------------------------------------------------- */}
+      {/* DESKTOP PHOTO (Only visible on sm screens and up)  */}
+      {/* -------------------------------------------------- */}
+      <div className="absolute inset-0 z-0 hidden sm:block">
         <Image 
-          src="/assets/couple.jpg" 
-          alt="Suresh and Reena"
+          src="/assets/couple-landscape.jpg" // అడ్డంగా ఉన్న పాత ఫోటో
+          alt="Suresh and Reena Desktop"
           fill
-className="object-contain scale-200 sm:scale-120 sm:object-cover sm:object-center opacity-90"          priority
+          className="object-cover object-center opacity-60"
+          priority
         />
+        {/* Desktop Gradient Overlay */}
+        <div className="absolute inset-0 bg-black/40" />
       </div>
 
-      {/* మిగతా కోడ్ అంతా సేమ్... Gradient & Text Content */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-dark-bg via-dark-bg/80 to-transparent sm:bg-gradient-to-b sm:from-black/40 sm:to-dark-bg/80" />
-
+      {/* -------------------------------------------------- */}
+      {/* CONTENT (Common for both)                          */}
+      {/* -------------------------------------------------- */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
-        className="z-10 flex flex-col items-center text-center px-4 mt-auto sm:mt-0"
+        className="z-10 flex flex-col items-center text-center px-4"
       >
-        {/* ... (పాత టెక్స్ట్ కోడ్) ... */}
         <span className="text-xs sm:text-lg tracking-[0.3em] sm:tracking-[0.4em] text-gray-300 uppercase mb-3 sm:mb-6 font-light">
-          The Wedding Of
+          The Wedding Celebration Of
         </span>
+        
         <h1 className="text-5xl sm:text-7xl md:text-9xl font-serif text-wedding-gold mb-4 drop-shadow-2xl leading-none">
-          {WEDDING_DATA.groom} <span className="text-3xl sm:text-5xl font-thin text-white block sm:inline my-1 sm:my-0">&</span> {WEDDING_DATA.bride}
+          {WEDDING_DATA.groom} <span className="text-3xl sm:text-5xl font-thin text-white block sm:inline my-2 sm:my-0">&</span> {WEDDING_DATA.bride}
         </h1>
+
         <div className="w-16 sm:w-24 h-[1px] bg-wedding-gold mb-6 sm:mb-8 opacity-60"></div>
+
         <motion.p 
-          className="text-lg sm:text-3xl font-light tracking-[0.2em] text-white drop-shadow-lg mb-8 sm:mb-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8, duration: 1 }}
+          className="text-lg sm:text-3xl font-light tracking-[0.2em] text-white drop-shadow-lg"
         >
           {WEDDING_DATA.date}
         </motion.p>
